@@ -5,8 +5,6 @@ import photo from './assets/ranime.jpg'
 type Lang = 'en' | 'fr'
 type Seg = { t: string; px?: boolean }
 
-const VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260725_114042_d2ed2a89-f2fa-449b-9609-da456344257b.mp4'
 const PORTFOLIO = 'https://ranimejemalportfolio.vercel.app/'
 const AIRCREST = 'https://theaircrest.vercel.app/'
 const EMAIL = 'ranimejmal@gmail.com'
@@ -158,14 +156,14 @@ export default function App() {
 
   return (
     <div className="relative min-h-[100svh] w-full overflow-x-hidden bg-black text-white lg:h-screen lg:min-h-0 lg:overflow-hidden">
-      <video
-        src={VIDEO}
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 h-full w-full object-cover lg:scale-[1.2]"
-      />
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img
+          src={photo}
+          alt=""
+          className="hero-photo absolute inset-x-0 top-0 h-[75%] w-full object-cover object-[50%_25%] lg:inset-x-auto lg:left-[28%] lg:h-full lg:w-[52%] grayscale contrast-125 brightness-[.42] lg:brightness-[.62]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+      </div>
 
       <div className="relative z-10 flex min-h-[100svh] lg:min-h-0 lg:h-full flex-col px-5 sm:px-6 md:px-10 lg:px-14">
         {/* 1. Navbar */}
@@ -243,17 +241,6 @@ export default function App() {
             </h1>
 
             <div className="flex flex-col gap-4 sm:gap-6 justify-end">
-              <figure className="self-start flex items-end gap-4">
-                <img
-                  src={photo}
-                  alt="Ranime Jmal"
-                  className="w-24 sm:w-28 lg:w-36 aspect-[4/5] object-cover object-top border border-white/30"
-                />
-                <figcaption className="pb-1">
-                  <span className="block text-sm tracking-wider">RANIME JMAL</span>
-                  <span className="block font-pixel text-base text-white/60">{c.title}</span>
-                </figcaption>
-              </figure>
               <button
                 type="button"
                 onClick={() => setProjOpen(true)}

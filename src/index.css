@@ -8,6 +8,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background: #000;
 }
+.hero-photo {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+@media (min-width: 1024px) {
+  .hero-photo {
+    -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 40%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 60% at 50% 40%, #000 55%, transparent 100%);
+  }
+}
 .font-pixel { font-family: 'basis33', 'VT323', monospace; }
 
 @media (prefers-reduced-motion: reduce) {
